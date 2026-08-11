@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grey Line · 游戏页面</title>
+    <!-- 使用清爽的字体，提升整体美感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f2f2f2;   /* 浅灰色背景，柔和舒适 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 1.5rem;
+        }
+
+        /* 卡片容器 – 干净、微圆角、细腻阴影 */
+        .game-card {
+            max-width: 720px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 42px;
+            box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.12), 0 8px 24px -6px rgba(0, 0, 0, 0.05);
+            padding: 2.8rem 2.5rem 3.2rem;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        /* 游戏标题 – 带有细腻的字距和灰度 */
+        .game-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #1f1f1f;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+        }
+
+        .game-title span {
+            background: #d4d4d4;        /* 浅灰点缀，呼应主题 */
+            padding: 0.1rem 0.8rem;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2b2b2b;
+            letter-spacing: 0.02em;
+        }
+
+        .subhead {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #6b6b6b;
+            letter-spacing: 0.4px;
+            margin-top: -0.2rem;
+            margin-bottom: 2.2rem;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 1.2rem;
+            display: inline-block;
+        }
+
+        /* 吉祥物图片容器 – 居中、呼吸感 */
+        .mascot-wrapper {
+            margin: 1.8rem 0 2.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mascot-wrapper img {
+            max-width: 100%;
+            height: auto;
+            width: 320px;              /* 适中尺寸，突出吉祥物 */
+            border-radius: 36px;
+            box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+            display: block;
+            background-color: #fafafa;   /* 极浅底色，图片未加载时柔和 */
+            object-fit: contain;
+        }
+
+        /* 如果图片加载失败，显示优雅占位 */
+        .mascot-wrapper img::before {
+            content: "🐾";
+            display: block;
+            font-size: 4rem;
+            background: #eaeaea;
+            border-radius: 36px;
+            padding: 3rem 0;
+        }
+
+        /* QQ群卡片 – 深色按钮风格，但保留质感 */
+        .qq-section {
+            margin-top: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .qq-label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #3d3d3d;
+            letter-spacing: 0.3px;
+            background: #ececec;
+            padding: 0.2rem 1.4rem;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .qq-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: #2c2c2c;        /* 深色按钮 – 与浅灰背景对比鲜明 */
+            color: #f6f6f6;
+            font-weight: 600;
+            font-size: 1.5rem;
+            letter-spacing: 0.3px;
+            padding: 0.9rem 2.6rem;
+            border-radius: 120px;
+            border: none;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+            cursor: default;           /* 不是交互按钮，只展示信息 */
+            text-decoration: none;
+            width: fit-content;
+            min-width: 220px;
+            background: #1e1e1e;        /* 更深一些，按钮颜色深 */
+        }
+
+        .qq-button:hover {
+            background: #141414;
+            transform: scale(1.01);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.3);
+        }
+
+        .qq-button .qq-icon {
+            font-size: 1.9rem;
+            line-height: 1;
+            opacity: 0.9;
+        }
+
+        .qq-number {
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            background: #3a3a3a;
+            padding: 0.1rem 0.8rem;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-left: 0.1rem;
+        }
+
+        /* 辅助小字 – 保持呼吸感 */
+        .footer-note {
+            margin-top: 2.4rem;
+            color: #9b9b9b;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.4px;
+            border-top: 1px solid #e8e8e8;
+            padding-top: 1.8rem;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 完全响应式 */
+        @media (max-width: 550px) {
+            .game-card {
+                padding: 2rem 1.5rem 2.4rem;
+                border-radius: 32px;
+            }
+
+            .game-title {
+                font-size: 2.0rem;
+                flex-wrap: wrap;
+            }
+            .game-title span {
+                font-size: 1.4rem;
+                padding: 0.1rem 0.8rem;
+            }
+
+            .mascot-wrapper img {
+                width: 220px;
+            }
+
+            .qq-button {
+                font-size: 1.2rem;
+                padding: 0.7rem 1.8rem;
+                min-width: 180px;
+            }
+
+            .qq-number {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .game-card {
+                padding: 1.5rem 1rem 1.8rem;
+            }
+            .mascot-wrapper img {
+                width: 170px;
+            }
+            .qq-button {
+                font-size: 1rem;
+                padding: 0.6rem 1.2rem;
+                min-width: 150px;
+                flex-wrap: wrap;
+                gap: 0.3rem;
+            }
+        }
+
+        /* 对图片 alt 做简单美化（如果有） */
+        .mascot-wrapper img[alt] {
+            font-size: 0.9rem;
+            color: #4a4a4a;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-card">
+        <!-- 游戏名称 + 小点缀 -->
+        <div class="game-title">
+            Grey <span>Line</span>
+        </div>
+        <div class="subhead">✦ 灰线 Grey Line ✦</div>
+
+    <div class="mascot-wrapper">
+        <img 
+            src="https://i0.hdslb.com/bfs/face/ec619c415d6ae1d687e82eb128f99975441be902.jpg" 
+            alt="Grey Line 吉祥物 · 大头照" 
+            title="Grey Line 吉祥物"
+            style="width: 220px; height: 220px; object-fit: cover; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);"
+            loading="lazy"
+        >
+        <!-- 👇 在图片下方添加这行文字 -->
+        <p style="margin-top: 16px; font-size: 0.95rem; color: #555; letter-spacing: 0.5px; font-weight: 500;">
+            🐾  向阳-Grey Line吉祥物
+        </p>
+    </div>
+
+        <!-- QQ群信息 – 深色按钮风格，清晰展示群号 -->
+        <div class="qq-section">
+            <span class="qq-label">🐧 玩家聚集地</span>
+            <div class="qq-button">
+                <span class="qq-icon">💬</span>
+                <span>QQ群</span>
+                <span class="qq-number">1095378914</span>
+            </div>
+            <!-- 额外小提示，保持整洁 -->
+            <div style="font-size: 0.8rem; color: #8a8a8a; margin-top: 0.2rem; letter-spacing: 0.2px;">
+                欢迎加入
+            </div>
+        </div>
+
+        <div class="footer-note">
+            Grey Line - Bugfly Studio
+        </div>
+    </div>
+</body>
+</html>
